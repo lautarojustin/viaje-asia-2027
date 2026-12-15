@@ -66,7 +66,7 @@ section[data-v]{display:none}section[data-v].on{display:block}
 .tl .row.sel .lbl{color:var(--acc)}
 .tl .lbl{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tl .trk{position:relative;height:30px;background:var(--card);border-radius:8px}
-.tl .bar{position:absolute;top:0;bottom:0;background:var(--sea);color:#fff;border-radius:8px;font-size:13px;display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden}
+.tl .bar{position:absolute;top:0;bottom:0;background:light-dark(#0f3b47,#3f97a8);color:#fff;border-radius:8px;font-size:13px;display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden}
 .tl .row.sel .bar{background:var(--acc)}
 .tl .axis{display:grid;grid-template-columns:minmax(90px,170px) minmax(0,1fr);gap:12px;font-size:13px;color:var(--mute)}
 .tl .axis div:last-child{display:flex;justify-content:space-between}
@@ -112,6 +112,12 @@ section[data-v]{display:none}section[data-v].on{display:block}
 .tag.si{background:light-dark(#e6eeed,#1f3134);color:var(--mute)}
 form.add{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;background:var(--card);padding:14px;border-radius:14px;margin:18px 0}
 form.add .wide{grid-column:1/-1}
+div.f{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+.qrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+#plForm{max-width:620px;grid-template-columns:repeat(3,minmax(0,1fr));padding:12px;gap:8px}
+@media(max-width:520px){#plForm{grid-template-columns:minmax(0,1fr)}}
+.sc{scroll-margin-top:64px}
+input[type=file]{padding:9px 10px;font-size:14px;min-height:44px}
 label.f{display:grid;gap:4px;font-size:13px;color:var(--mute)}
 
 /* budget */
@@ -156,7 +162,10 @@ td .sub{display:block;font-size:13px;color:var(--mute)}
 .ql{font:700 22px/1.1 "Familjen Grotesk",sans-serif}
 .qrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
 #qText{font-size:18px;min-height:52px;background:#fff;color:#13211f;border:0}
-.qrow .btn{min-height:52px}
+.qsave{min-height:52px;font-size:17px}
+.qchips{display:flex;flex-wrap:wrap;gap:6px}
+.quick .chip{background:#ffffff1f;color:#fff;min-height:36px;font-size:14px;padding:0 12px}.quick .chip.on{background:#fff;color:#13211f;font-weight:700}
+.exp{display:flex;justify-content:flex-end;margin:8px 0}
 .quick .seg{background:#ffffff1f}.quick .seg button{color:#fff}.quick .seg button.on{background:#fff;color:#13211f}
 .qp{margin:0;font-size:14px;color:#b9d0cd}.qp b{color:#fff}.qp.err{color:var(--gold)}
 #eMore{margin:0 0 8px}#eMore summary{min-height:44px;display:flex;align-items:center}
@@ -218,13 +227,12 @@ details{margin-top:28px;font-size:14px}summary{cursor:pointer;color:var(--mute)}
   <div class="chips" id="plChips"></div>
   <div class="pl" id="pl"></div>
   <form class="add" id="plForm">
+    <div class="f wide"><label for="plName">Agregar un lugar o actividad</label><div class="qrow"><input id="plName" required placeholder="Ej. Mercado nocturno de Chatuchak"><button class="btn">Agregar</button></div></div>
     <label class="f">Parada<select id="plStop"></select></label>
-    <label class="f wide">Lugar o actividad<input id="plName" required placeholder="Ej. Mercado nocturno de Chatuchak"></label>
     <label class="f">Prioridad<select id="plPrio"><option value="must">Imprescindible</option><option value="si">Si da el tiempo</option></select></label>
     <label class="f">Costo por persona (€)<input id="plCost" type="number" min="0" step="0.5" inputmode="decimal"></label>
     <label class="f wide">Nota<input id="plNote" placeholder="Reservar antes, horario, cómo llegar…"></label>
-    <label class="f" id="plPhotoL" hidden>Foto (opcional)<input id="plPhoto" type="file" accept="image/jpeg,image/png,image/webp"></label>
-    <button class="btn">Agregar lugar</button>
+    <label class="f wide" id="plPhotoL" hidden>Foto (opcional)<input id="plPhoto" type="file" accept="image/jpeg,image/png,image/webp"></label>
   </form>
   <p class="note">Los lugares iniciales son sugerencias de Claude con precios aproximados: confirmalos antes de ir. Tocá «Foto» en una tarjeta para poner una tuya.</p>
   <details id="plCred" hidden><summary>Créditos de las fotos</summary><p class="note" id="plCredL"></p><p class="note">Fotos de Wikimedia Commons: cada link lleva a su autor y licencia.</p></details>
@@ -259,9 +267,11 @@ details{margin-top:28px;font-size:14px}summary{cursor:pointer;color:var(--mute)}
     <div>
       <form class="quick" id="qForm" autocomplete="off">
         <label for="qText" class="ql">Anotá un gasto</label>
-        <div class="qrow"><input id="qText" placeholder="coca 2" enterkeyhint="done" autocapitalize="sentences"><button class="btn">Guardar</button></div>
+        <input id="qText" placeholder="coca 2" enterkeyhint="done" autocapitalize="sentences">
+        <div class="qchips" id="qStops" aria-label="Parada"></div>
         <div class="seg" id="qPaid"><button type="button" data-v="Lau">Pagó Lau</button><button type="button" data-v="Lu">Pagó Lu</button></div>
         <p class="qp" id="qPrev" aria-live="polite">Escribí qué fue y cuánto, por ejemplo «taxi 150» o «cena 12 eur».</p>
+        <button class="btn qsave">Guardar</button>
       </form>
       <details id="eMore"><summary>Más opciones: moneda, parada, fecha y para quién</summary>
       <form class="add" id="eForm">
@@ -278,6 +288,7 @@ details{margin-top:28px;font-size:14px}summary{cursor:pointer;color:var(--mute)}
       </form></details>
       <div class="chips" id="eChips"></div>
       <div id="eList"></div>
+      <div class="exp"><button class="ghost" type="button" id="eExport">Exportar a Excel</button></div>
     </div>
     <div>
       <div id="owe"></div>
@@ -349,7 +360,6 @@ async function startLocal(){
   try{const r=await fetch('data.json');if(r.ok)snap=await r.json()}catch(e){}
   for(const k of ['stops','budget','places','expenses']){const mine=ls.get('viaje-'+k);S[k]=Array.isArray(mine)?mine:Array.isArray(snap[k])?snap[k]:[]}
   S.settings=ls.get('viaje-settings')||(snap.settings&&typeof snap.settings==='object'?snap.settings:null);
-  flash('Versión de muestra: estás viendo una copia del viaje. Lo que cambies queda solo en este navegador.');
   render();
 }
 async function boot(){
@@ -453,7 +463,9 @@ function renderTimeline(){
   $('#stCred').hidden=!cr.length;
   $('#stCredL').innerHTML=cr.map(s=>`<a href="${esc(s.credit)}">${esc(s.name)}</a>`).join(' · ');
 }
-for(const id of ['#tl','#stops'])$(id).addEventListener('click',e=>{const r=e.target.closest('[data-s]');if(r)pick(r.dataset.s)});
+$('#stops').addEventListener('click',e=>{const r=e.target.closest('[data-s]');if(r)pick(r.dataset.s)});
+$('#tl').addEventListener('click',e=>{const r=e.target.closest('[data-s]');if(!r)return;const id=r.dataset.s;sel=id;render();
+  const c=$(`#stops [data-s="${CSS.escape(id)}"]`);if(c)c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})});
 $('#stops').addEventListener('keydown',e=>{const r=e.target.closest('[data-s]');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(r.dataset.s)}});
 
 function chips(el,cur){
@@ -574,11 +586,15 @@ function parseQ(t){
   }
   const nw=words.map(norm);let cat='Otros';
   for(const[c,set]of CAT_WORDS)if(nw.some(w=>set.has(w))){cat=c;break}
-  const s=stopOn(today())||S.stops.find(x=>x.id===sel);
+  const s=S.stops.find(x=>x.id===qStop)||stopOn(today())||S.stops.find(x=>x.id===sel);
   if(!cur)cur=(s&&CUR_BY_COUNTRY[norm(s.country||'')])||'EUR';
   let name=words.join(' ');name=name?name.charAt(0).toUpperCase()+name.slice(1):cat==='Otros'?'Gasto':cat;
   return{name,amount:amount>0?amount:null,cur,cat,stop:s?s.id:'general'};
 }
+let qStop=null;
+function renderQStops(){const cur=parseQ('').stop;
+  $('#qStops').innerHTML=stops().map(s=>`<button type="button" class="chip${s.id===cur?' on':''}" data-s="${esc(s.id)}">${esc(s.name)}</button>`).join('')}
+$('#qStops').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){qStop=b.dataset.s;renderQStops();qPreview();$('#qText').focus()}});
 function qPreview(){
   const t=$('#qText').value,p=$('#qPrev');p.classList.remove('err');
   if(!t.trim()){p.textContent='Escribí qué fue y cuánto, por ejemplo «taxi 150» o «cena 12 eur».';return}
@@ -607,7 +623,7 @@ $('#eForm').addEventListener('submit',e=>{e.preventDefault();
   put('expenses',editing||uid(),{name:$('#eName').value.trim(),amount:+$('#eAmt').value||0,cur,stop:$('#eStop').value,cat:$('#eCat').value,date:$('#eDate').value||today(),paid,split,created:old?old.created:new Date().toISOString()});
   resetE();});
 function renderExpenses(){
-  chips($('#eChips'),sel);
+  renderQStops();chips($('#eChips'),sel);
   const list=S.expenses.filter(e=>!sel||e.stop===sel).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.created||'').localeCompare(a.created||''));
   $('#eList').innerHTML=list.length?list.map(e=>{const v=toEur(e);const sp=e.split==='both'?'mitad y mitad':'solo '+e.split;
     return`<div class="ex"><div class="t" data-edit="${esc(e.id)}" style="cursor:pointer">${esc(e.name)}</div>
@@ -628,6 +644,15 @@ function renderExpenses(){
   const mx=Math.max(1,...byCat.map(x=>x.v));
   $('#eCats').innerHTML=byCat.length?byCat.map(x=>`<div class="r"><span>${esc(x.c)}</span><div class="tr"><div class="g" style="inset:4px auto 4px 0;width:${x.v/mx*100}%"></div></div><span>${E(x.v)}</span></div>`).join(''):'<p class="note">Aparece cuando carguen gastos.</p>';
 }
+$('#eExport').onclick=()=>{
+  const n=v=>String(Math.round((+v||0)*100)/100).replace('.',','),c=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const rows=[['Fecha','Qué fue','Parada','Categoría','Monto','Moneda','En euros','Pagó','Para quién']];
+  for(const e of [...S.expenses].sort((a,b)=>(a.date||'').localeCompare(b.date||'')))
+    rows.push([e.date||'',e.name||'',stopName(e.stop),e.cat||'',n(e.amount),e.cur||'',n(toEur(e)),e.paid||'',e.split==='both'?'Los dos':'Solo '+e.split]);
+  const blob=new Blob(['﻿'+rows.map(r=>r.map(c).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='gastos-viaje-2027.csv';document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
 $('#eList').addEventListener('click',e=>{
   const d=e.target.dataset.edel;if(d){del('expenses',d);if(editing===d)resetE();return}
   const id=e.target.closest('[data-edit]')?.dataset.edit;const x=id&&S.expenses.find(y=>y.id===id);if(!x)return;
