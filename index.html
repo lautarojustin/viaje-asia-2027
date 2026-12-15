@@ -344,10 +344,12 @@ function unflash(){$('#status').classList.remove('on')}
 let tt;function toast(t){$('#toastT').textContent=t;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),6000)}
 $('#toastU').onclick=()=>{const u=undo;undo=null;$('#toast').classList.remove('on');if(u)u()};
 
-function startLocal(){
-  for(const k of ['stops','budget','places','expenses'])S[k]=ls.get('viaje-'+k)||[];
-  S.settings=ls.get('viaje-settings');
-  flash('Sin conexión con la base compartida: lo que cargues queda solo en este navegador.');
+async function startLocal(){
+  let snap={};
+  try{const r=await fetch('data.json');if(r.ok)snap=await r.json()}catch(e){}
+  for(const k of ['stops','budget','places','expenses']){const mine=ls.get('viaje-'+k);S[k]=Array.isArray(mine)?mine:Array.isArray(snap[k])?snap[k]:[]}
+  S.settings=ls.get('viaje-settings')||(snap.settings&&typeof snap.settings==='object'?snap.settings:null);
+  flash('Versión de muestra: estás viendo una copia del viaje. Lo que cambies queda solo en este navegador.');
   render();
 }
 async function boot(){
