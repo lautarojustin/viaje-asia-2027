@@ -4,7 +4,7 @@
 {"id":"madrid","order":1,"name":"Madrid","country":"España","lat":40.4168,"lon":-3.7038,"start":"2027-06-12","end":"2027-06-15","days":3,"lx":-16,"ly":5,"note":"Hostal en Lavapiés, Sol o Chueca.","img":"fotos/s-madrid.jpg","credit":"https://commons.wikimedia.org/wiki/File:Madrid_-_Sky_Bar_360%C2%BA_%28Hotel_Riu_Plaza_Espa%C3%B1a%29%2C_vistas_19.jpg"},
 {"id":"barcelona","order":2,"name":"Barcelona","country":"España","lat":41.3874,"lon":2.1686,"start":"2027-06-15","end":"2027-06-23","days":8,"lx":14,"ly":-12,"note":"En casa de alguien. Tiempo para ver alquileres.","img":"fotos/s-barcelona.jpg","credit":"https://commons.wikimedia.org/wiki/File:Evening_light_over_Barcelona.jpg"},
 {"id":"xian","order":3,"name":"Xi'an","country":"China","lat":34.3416,"lon":108.9398,"start":"2027-06-24","end":"2027-06-28","days":4,"lx":-16,"ly":-10,"note":"Recibida de Juanchi el dom 27 jun.","img":"fotos/s-xian.jpg","credit":"https://commons.wikimedia.org/wiki/File:Xi%27an_Bell_Tower_2024.10.jpg"},
-{"id":"china","order":4,"name":"Recorrido por China","country":"China","lat":39.9042,"lon":116.4074,"start":"2027-06-28","end":"2027-07-08","days":10,"note":"Nos separamos unos días: Lau sigue con Juanchi e Irmi hasta Chengdu y Lu recorre Beijing y Shanghái con Paquito.","img":"fotos/s-china.jpg","credit":"https://commons.wikimedia.org/wiki/File:Huangpu_Park_20124-Shanghai_%2832208802494%29.jpg"},
+{"id":"china","order":4,"name":"China","country":"China","lat":39.9042,"lon":116.4074,"start":"2027-06-28","end":"2027-07-08","days":10,"note":"Nos separamos unos días: Lau sigue con Juanchi e Irmi hasta Chengdu y Lu recorre Beijing y Shanghái con Paquito.","img":"fotos/s-china.jpg","credit":"https://commons.wikimedia.org/wiki/File:Huangpu_Park_20124-Shanghai_%2832208802494%29.jpg"},
 {"id":"hanoi","order":5,"name":"Hanói","country":"Vietnam","lat":21.0278,"lon":105.8342,"start":"2027-07-08","end":"2027-07-11","days":3,"img":"fotos/s-hanoi.jpg","credit":"https://commons.wikimedia.org/wiki/File:Hanoi_skyline_with_Ba_Vi_Mountain.jpg"},
 {"id":"siemreap","order":6,"name":"Siem Reap","country":"Camboya","lat":13.3633,"lon":103.8564,"start":"2027-07-11","end":"2027-07-14","days":3,"note":"Pase Angkor de 3 días.","img":"fotos/s-siemreap.jpg","credit":"https://commons.wikimedia.org/wiki/File:Front_porch_of_Wat_Damnak.jpg"},
 {"id":"tailandia","order":7,"name":"Tailandia","country":"Tailandia","lat":12.5684,"lon":99.9577,"start":"2027-07-14","end":"2027-07-18","days":4,"lx":-16,"ly":5,"note":"Playa en Hua Hin, cerca de Bangkok (a definir). Vuelta a Barcelona el sáb 18.","img":"fotos/s-tailandia.jpg","credit":"https://commons.wikimedia.org/wiki/File:Railay_Beach_5.jpg"}
@@ -60,5 +60,15 @@
 {"id":"p25","stop":"tailandia","name":"Wat Arun","prio":"si","cost":1,"note":"","done":false,"img":"fotos/p25.jpg","credit":"https://commons.wikimedia.org/wiki/File:%E0%B9%80%E0%B8%88%E0%B8%94%E0%B8%B5%E0%B8%A2%E0%B9%8C%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%98%E0%B8%B2%E0%B8%99%E0%B8%97%E0%B8%A3%E0%B8%87%E0%B8%9B%E0%B8%A3%E0%B8%B2%E0%B8%87%E0%B8%84%E0%B9%8C%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%AD%E0%B8%A3%E0%B8%B8%E0%B8%932.jpg"},
 {"id":"p26","stop":"tailandia","name":"Playa y mercado nocturno de Hua Hin","prio":"must","cost":0,"note":"","done":false,"img":"fotos/p26.jpg","credit":"https://commons.wikimedia.org/wiki/File:Busy_Hua_Hin_-_panoramio.jpg"}
 ],
-"expenses":[]
+"expenses":[
+{"id":"m01","name":"Tapas en La Latina","amount":14,"cur":"EUR","stop":"madrid","cat":"Comida","date":"2027-06-13","paid":"Lau","split":"both","created":"2027-06-13T21:30:00.000Z"},
+{"id":"m02","name":"Metro","amount":6,"cur":"EUR","stop":"madrid","cat":"Transporte","date":"2027-06-14","paid":"Lau","split":"both","created":"2027-06-14T10:00:00.000Z"},
+{"id":"m03","name":"Cena en El Born","amount":18,"cur":"EUR","stop":"barcelona","cat":"Comida","date":"2027-06-16","paid":"Lu","split":"both","created":"2027-06-16T22:00:00.000Z"},
+{"id":"m04","name":"Entradas Sagrada Família","amount":8,"cur":"EUR","stop":"barcelona","cat":"Actividades","date":"2027-06-17","paid":"Lau","split":"both","created":"2027-06-17T11:00:00.000Z"},
+{"id":"m05","name":"Dumplings","amount":82,"cur":"CNY","stop":"xian","cat":"Comida","date":"2027-06-25","paid":"Lu","split":"both","created":"2027-06-25T20:00:00.000Z"},
+{"id":"m06","name":"Pho para dos","amount":120000,"cur":"VND","stop":"hanoi","cat":"Comida","date":"2027-07-09","paid":"Lau","split":"both","created":"2027-07-09T13:00:00.000Z"},
+{"id":"m07","name":"Café vietnamita","amount":120000,"cur":"VND","stop":"hanoi","cat":"Comida","date":"2027-07-10","paid":"Lu","split":"both","created":"2027-07-10T09:00:00.000Z"},
+{"id":"m08","name":"Pad thai","amount":152,"cur":"THB","stop":"tailandia","cat":"Comida","date":"2027-07-15","paid":"Lau","split":"both","created":"2027-07-15T20:00:00.000Z"},
+{"id":"m09","name":"Mango sticky rice","amount":152,"cur":"THB","stop":"tailandia","cat":"Comida","date":"2027-07-16","paid":"Lu","split":"both","created":"2027-07-16T16:00:00.000Z"}
+]
 }

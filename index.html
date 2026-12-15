@@ -168,7 +168,26 @@ td .sub{display:block;font-size:13px;color:var(--mute)}
 .exp{display:flex;justify-content:flex-end;margin:8px 0}
 .quick .seg{background:#ffffff1f}.quick .seg button{color:#fff}.quick .seg button.on{background:#fff;color:#13211f}
 .qp{margin:0;font-size:14px;color:#b9d0cd}.qp b{color:#fff}.qp.err{color:var(--gold)}
-#eMore{margin:0 0 8px}#eMore summary{min-height:44px;display:flex;align-items:center}
+#eMore{margin:0 0 8px}
+.etab{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+.etab th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);text-align:left;font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)}
+.etab td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.etab td.n,.etab th.n{text-align:right;white-space:nowrap}
+.etab td:first-child{white-space:nowrap;color:var(--mute);font-size:14px}
+.etab .nm{font-weight:600;cursor:pointer}.etab .nm:hover{color:var(--acc)}
+.etab small{display:block;color:var(--mute);font-size:12px}
+.etab .who{display:inline-block;color:#fff;border-radius:6px;padding:1px 8px;font-size:12px;font-weight:600}
+.note,.qp,#owe span{font-style:italic}
+input[type=number]{appearance:textfield;-moz-appearance:textfield}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.us{flex:none;margin-right:auto;width:112px;height:112px;border-radius:50%;padding:5px;background:conic-gradient(from 200deg,var(--gold),#f08a6c,var(--acc),var(--gold));box-shadow:0 8px 24px #0005;transform:rotate(-5deg);align-self:center}
+.us img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--sea)}
+@media(max-width:640px){.us{width:84px;height:84px}}
+.bn{display:block;border:1px solid transparent;border-radius:8px;padding:3px 6px;margin-left:-7px;font-weight:600;cursor:text;outline:0}
+.bn:hover{border-color:var(--line)}.bn:focus{background:var(--bg);border-color:var(--gold)}
+tr.tot td{background:linear-gradient(90deg,#0f3b47,#2f7484);color:#fff;padding:16px 10px;font:700 18px/1.1 "Familjen Grotesk",sans-serif}
+tr.tot td:first-child{border-radius:12px 0 0 12px;padding-left:14px}tr.tot td:last-child{border-radius:0 12px 12px 0}
+tr.tot td.g2{color:var(--gold);font-size:24px}
 #owe{background:var(--sea);color:#fff;border-radius:16px;padding:20px;margin-bottom:18px}
 #owe b{font:700 clamp(26px,3vw,34px)/1.1 "Familjen Grotesk",sans-serif;display:block;margin:4px 0 10px}
 #owe span{color:#b9d0cd;font-size:14px}
@@ -197,6 +216,7 @@ details{margin-top:28px;font-size:14px}summary{cursor:pointer;color:var(--mute)}
       <h1>Asia y Barcelona 2027</h1>
       <p id="sub">12 de junio – 18 de julio · 37 días · Lau y Lu</p>
     </div>
+    <div class="us"><img src="fotos/nosotros.jpg" alt="Lau y Lu"></div>
     <div class="kpis">
       <div class="kpi"><b id="kTotal">—</b><span>presupuesto para 2</span></div>
       <div class="kpi"><b id="kSpent">—</b><span>gastado hasta ahora</span></div>
@@ -244,6 +264,11 @@ details{margin-top:28px;font-size:14px}summary{cursor:pointer;color:var(--mute)}
   <div class="split">
     <div>
       <div class="scroll"><table class="stack" id="bTable"></table></div>
+    </div>
+    <div>
+      <h3>Por parada</h3>
+      <div class="pie"><svg id="bPie" viewBox="0 0 200 200" role="img" aria-label="Presupuesto por parada"></svg><div class="pc0"><b id="bPieT"></b><span id="bPieL">presupuesto para 2</span></div></div>
+      <div class="pleg" id="bLeg"></div>
       <form class="add" id="bForm">
         <label class="f">Parada<select id="bStop"></select></label>
         <label class="f">Categoría<select id="bCat"></select></label>
@@ -252,11 +277,6 @@ details{margin-top:28px;font-size:14px}summary{cursor:pointer;color:var(--mute)}
         <label class="f">Lu (€)<input id="bLu" type="number" min="0" step="1" inputmode="decimal" value="0"></label>
         <button class="btn">Agregar línea</button>
       </form>
-    </div>
-    <div>
-      <h3>Por parada</h3>
-      <div class="pie"><svg id="bPie" viewBox="0 0 200 200" role="img" aria-label="Presupuesto por parada"></svg><div class="pc0"><b id="bPieT"></b><span>presupuesto para 2</span></div></div>
-      <div class="pleg" id="bLeg"></div>
     </div>
   </div>
 </section>
@@ -273,7 +293,7 @@ details{margin-top:28px;font-size:14px}summary{cursor:pointer;color:var(--mute)}
         <p class="qp" id="qPrev" aria-live="polite">Escribí qué fue y cuánto, por ejemplo «taxi 150» o «cena 12 eur».</p>
         <button class="btn qsave">Guardar</button>
       </form>
-      <details id="eMore"><summary>Más opciones: moneda, parada, fecha y para quién</summary>
+      <div id="eMore" hidden><h3>Editar gasto</h3>
       <form class="add" id="eForm">
         <label class="f wide">Qué fue<input id="eName" required placeholder="Ej. Cena en el barrio musulmán"></label>
         <label class="f">Monto<input id="eAmt" type="number" min="0" step="0.01" inputmode="decimal" required></label>
@@ -283,10 +303,9 @@ details{margin-top:28px;font-size:14px}summary{cursor:pointer;color:var(--mute)}
         <label class="f">Fecha<input id="eDate" type="date"></label>
         <label class="f">Pagó<div class="seg" id="ePaid"><button type="button" data-v="Lau">Lau</button><button type="button" data-v="Lu">Lu</button></div></label>
         <label class="f wide">Para quién<div class="seg" id="eSplit"><button type="button" data-v="both">Los dos (mitad)</button><button type="button" data-v="Lau">Solo Lau</button><button type="button" data-v="Lu">Solo Lu</button></div></label>
-        <button class="btn" id="eBtn">Agregar gasto</button>
+        <button class="btn" id="eBtn">Guardar cambios</button>
         <button class="ghost" type="button" id="eCancel" hidden>Cancelar edición</button>
-      </form></details>
-      <div class="chips" id="eChips"></div>
+      </form></div>
       <div id="eList"></div>
       <div class="exp"><button class="ghost" type="button" id="eExport">Exportar a Excel</button></div>
     </div>
@@ -420,7 +439,7 @@ function spent(stop){return realEx().filter(e=>!stop||e.stop===stop).reduce((a,e
 let pending=false;
 function render(){
   const a=document.activeElement;
-  if(a&&a.closest&&a.closest('#bTable,#rates')&&a.tagName==='INPUT'){pending=true;renderLight();return}
+  if(a&&a.closest&&a.closest('#bTable,#rates')&&(a.tagName==='INPUT'||a.isContentEditable)){pending=true;renderLight();return}
   pending=false;renderLight();renderBudget();renderRates();
 }
 document.addEventListener('focusout',()=>setTimeout(()=>{if(pending)render()},0));
@@ -472,7 +491,7 @@ function chips(el,cur){
   el.innerHTML=`<button class="chip${!cur?' on':''}" data-s="">Todas</button>`+stops().map(s=>`<button class="chip${s.id===cur?' on':''}" data-s="${esc(s.id)}">${esc(s.name)}</button>`).join('');
 }
 $('#plChips').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){sel=b.dataset.s||null;render()}});
-$('#eChips').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){sel=b.dataset.s||null;render()}});
+
 
 function renderPlaces(){
   chips($('#plChips'),sel);
@@ -530,13 +549,13 @@ function renderBudget(){
     if(!items.length)continue;
     const sl=items.reduce((a,b)=>a+(+b.lau||0),0),su=items.reduce((a,b)=>a+(+b.lu||0),0);lau+=sl;lu+=su;
     rows+=`<tr class="grp"><td colspan="3">${esc(s.name)}</td><td class="n">${E(sl+su)}</td><td></td></tr>`;
-    rows+=items.map(b=>`<tr><td>${esc(b.name)}<span class="sub">${esc(b.cat)}${b.note?' · '+esc(b.note):''}</span></td>
+    rows+=items.map(b=>`<tr><td><span class="bn" contenteditable="plaintext-only" role="textbox" spellcheck="false" data-b="${esc(b.id)}" data-k="name" aria-label="Concepto">${esc(b.name)}</span><span class="sub">${esc(b.cat)}${b.note?' · '+esc(b.note):''}</span></td>
       <td class="n"><input class="num" type="number" min="0" step="1" inputmode="decimal" data-b="${esc(b.id)}" data-k="lau" value="${+b.lau||0}" aria-label="Lau"></td>
       <td class="n"><input class="num" type="number" min="0" step="1" inputmode="decimal" data-b="${esc(b.id)}" data-k="lu" value="${+b.lu||0}" aria-label="Lu"></td>
       <td class="n">${E((+b.lau||0)+(+b.lu||0))}</td><td><button class="x" data-bdel="${esc(b.id)}" aria-label="Borrar línea">×</button></td></tr>`).join('');
   }
   $('#bTable').innerHTML=S.budget.length?`<thead><tr><th>Concepto</th><th class="n">Lau €</th><th class="n">Lu €</th><th class="n">Para 2</th><th></th></tr></thead><tbody>${rows}
-    <tr class="tot"><td>Total</td><td class="n">${E(lau)}</td><td class="n">${E(lu)}</td><td class="n">${E(lau+lu)}</td><td></td></tr></tbody>`:'<tbody><tr><td class="empty">Todavía no hay presupuesto cargado.</td></tr></tbody>';
+    <tr class="tot"><td>Total del viaje ✈︎</td><td class="n">${E(lau)}</td><td class="n">${E(lu)}</td><td class="n g2">${E(lau+lu)}</td><td></td></tr></tbody>`:'<tbody><tr><td class="empty">Todavía no hay presupuesto cargado.</td></tr></tbody>';
   const sh=realEx().reduce((a,e)=>{const x=shares(e);a.Lau+=x.Lau;a.Lu+=x.Lu;return a},{Lau:0,Lu:0});
   $('#bBig').innerHTML=`<div><b>${E(lau+lu)}</b><span>presupuesto para 2 · gastado ${E(sh.Lau+sh.Lu)}</span></div>
     <div class="lau"><b>${E(lau)}</b><span>Lau · gastó ${E(sh.Lau)} (${lau?Math.round(sh.Lau/lau*100):0}%)</span></div>
@@ -551,9 +570,17 @@ function renderBudget(){
   $('#bLeg').innerHTML=data.map((x,i)=>`<button class="lr${x.id===sel?' on':''}" data-s="${esc(x.id)}"><i style="background:${PIE[i%PIE.length]}"></i><span class="ln">${esc(x.n)}<small class="${x.g>x.p?'over':''}">gastado ${E(x.g)}</small></span><span class="lp">${Math.round(x.p/tp*100)}%</span><b>${E(x.p)}</b></button>`).join('');
 }
 for(const id of ['#bPie','#bLeg'])$(id).addEventListener('click',e=>{const r=e.target.closest('[data-s]');if(r)pick(r.dataset.s)});
+function pieHover(id){const tp=planned();
+  if(id){const p=planned(id===''?null:id);$('#bPieT').textContent=E(p);$('#bPieL').textContent=stopName(id)+' · '+Math.round(p/(tp||1)*100)+'%'}
+  else{$('#bPieT').textContent=E(tp);$('#bPieL').textContent='presupuesto para 2'}}
+for(const id of ['#bPie','#bLeg']){$(id).addEventListener('pointerover',e=>{const r=e.target.closest('[data-s]');if(r)pieHover(r.dataset.s)});$(id).addEventListener('pointerleave',()=>pieHover(null))}
 $('#bTable').addEventListener('change',e=>{const id=e.target.dataset.b;if(!id)return;const b=S.budget.find(x=>x.id===id);if(!b)return;
-  const{id:_,...d}=b;d[e.target.dataset.k]=Math.max(0,+e.target.value||0);put('budget',id,d)});
+  const{id:_,...d}=b,k=e.target.dataset.k;
+  if(k==='name'){const v=e.target.textContent.replace(/\s+/g,' ').trim();if(!v){e.target.textContent=b.name;return}if(v===b.name)return;d.name=v}else d[k]=Math.max(0,+e.target.value||0);
+  put('budget',id,d)});
 $('#bTable').addEventListener('click',e=>{const id=e.target.dataset.bdel;if(id)del('budget',id)});
+$('#bTable').addEventListener('focusout',e=>{if(e.target.classList.contains('bn'))e.target.dispatchEvent(new Event('change',{bubbles:true}))});
+$('#bTable').addEventListener('keydown',e=>{if(e.target.classList.contains('bn')&&e.key==='Enter'){e.preventDefault();e.target.blur()}});
 $('#bForm').addEventListener('submit',e=>{e.preventDefault();
   const mx=Math.max(0,...S.budget.map(b=>+b.order||0));
   put('budget',uid(),{stop:$('#bStop').value,cat:$('#bCat').value,name:$('#bName').value.trim(),lau:+$('#bLau').value||0,lu:+$('#bLu').value||0,note:'',order:mx+1});
@@ -586,13 +613,13 @@ function parseQ(t){
   }
   const nw=words.map(norm);let cat='Otros';
   for(const[c,set]of CAT_WORDS)if(nw.some(w=>set.has(w))){cat=c;break}
-  const s=S.stops.find(x=>x.id===qStop)||stopOn(today())||S.stops.find(x=>x.id===sel);
+  const s=S.stops.find(x=>x.id===qStop)||stopOn(today());
   if(!cur)cur=(s&&CUR_BY_COUNTRY[norm(s.country||'')])||'EUR';
   let name=words.join(' ');name=name?name.charAt(0).toUpperCase()+name.slice(1):cat==='Otros'?'Gasto':cat;
   return{name,amount:amount>0?amount:null,cur,cat,stop:s?s.id:'general'};
 }
 let qStop=null;
-function renderQStops(){const cur=parseQ('').stop;
+function renderQStops(){const cur=qStop;
   $('#qStops').innerHTML=stops().map(s=>`<button type="button" class="chip${s.id===cur?' on':''}" data-s="${esc(s.id)}">${esc(s.name)}</button>`).join('')}
 $('#qStops').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){qStop=b.dataset.s;renderQStops();qPreview();$('#qText').focus()}});
 function qPreview(){
@@ -601,12 +628,13 @@ function qPreview(){
   const q=parseQ(t);
   if(q.amount===null){p.textContent=`${q.name} · falta el monto`;return}
   const eq=q.cur==='EUR'?'':` (≈ ${E2(toEur(q))})`;
-  p.innerHTML=`<b>${esc(q.name)} · ${esc(q.amount.toLocaleString('es-AR'))} ${esc(q.cur)}</b>${esc(eq)} · ${esc(q.cat)} · ${esc(stopName(q.stop))} · hoy · a medias`;
+  p.innerHTML=`<b>${esc(q.name)} · ${esc(q.amount.toLocaleString('es-AR'))} ${esc(q.cur)}</b>${esc(eq)} · ${esc(q.cat)} · ${esc(qStop?stopName(q.stop):'tocá dónde fue')} · hoy · a medias`;
 }
 $('#qText').addEventListener('input',qPreview);
 $('#qForm').addEventListener('submit',e=>{e.preventDefault();
   const q=parseQ($('#qText').value);
   if(q.amount===null){const p=$('#qPrev');p.textContent='Poné el monto, por ejemplo «coca 2».';p.classList.add('err');$('#qText').focus();return}
+  if(!qStop){const p=$('#qPrev');p.textContent='Tocá dónde fue el gasto: Madrid, Barcelona, China…';p.classList.add('err');return}
   const id=uid();
   put('expenses',id,{name:q.name,amount:q.amount,cur:q.cur,stop:q.stop,cat:q.cat,date:today(),paid,split:'both',created:new Date().toISOString()});
   $('#qText').value='';qPreview();$('#qText').focus();
@@ -615,7 +643,7 @@ $('#qForm').addEventListener('submit',e=>{e.preventDefault();
 $('#ePaid').onclick=e=>{const b=e.target.closest('button');if(b){paid=b.dataset.v;ls.set('viaje-paid',paid);segs()}};
 $('#eSplit').onclick=e=>{const b=e.target.closest('button');if(b){split=b.dataset.v;segs()}};
 segs();$('#eDate').value=today();
-function resetE(){editing=null;$('#eName').value='';$('#eAmt').value='';$('#eDate').value=today();split='both';segs();$('#eBtn').textContent='Agregar gasto';$('#eCancel').hidden=true}
+function resetE(){editing=null;$('#eName').value='';$('#eAmt').value='';$('#eDate').value=today();split='both';segs();$('#eBtn').textContent='Guardar cambios';$('#eCancel').hidden=true;$('#eMore').hidden=true}
 $('#eCancel').onclick=resetE;
 $('#eForm').addEventListener('submit',e=>{e.preventDefault();
   const cur=$('#eCur').value;ls.set('viaje-cur',cur);
@@ -623,14 +651,14 @@ $('#eForm').addEventListener('submit',e=>{e.preventDefault();
   put('expenses',editing||uid(),{name:$('#eName').value.trim(),amount:+$('#eAmt').value||0,cur,stop:$('#eStop').value,cat:$('#eCat').value,date:$('#eDate').value||today(),paid,split,created:old?old.created:new Date().toISOString()});
   resetE();});
 function renderExpenses(){
-  renderQStops();chips($('#eChips'),sel);
-  const list=S.expenses.filter(e=>!sel||e.stop===sel).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.created||'').localeCompare(a.created||''));
-  $('#eList').innerHTML=list.length?list.map(e=>{const v=toEur(e);const sp=e.split==='both'?'mitad y mitad':'solo '+e.split;
-    return`<div class="ex"><div class="t" data-edit="${esc(e.id)}" style="cursor:pointer">${esc(e.name)}</div>
-      <div class="a">${E2(v)}${e.cur!=='EUR'?`<small>${esc(Number(e.amount).toLocaleString('es-AR'))} ${esc(e.cur)}</small>`:''}</div>
-      <button class="x" data-edel="${esc(e.id)}" aria-label="Borrar gasto">×</button>
-      <div class="s"><span class="who" style="background:var(--${e.paid==='Lu'?'lu':'lau'})">${esc(e.paid)} pagó</span>${esc(e.cat==='Ajuste'?'Pago entre ustedes':e.cat)} · ${esc(stopName(e.stop))} · ${esc(fd(e.date))} · ${esc(e.cat==='Ajuste'?'':sp)}</div></div>`}).join('')
-    :'<div class="empty">Sin gastos cargados'+(sel?' en esta parada':'')+'. Anotá el primero arriba, por ejemplo «coca 2».</div>';
+  renderQStops();
+  const list=S.expenses.sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.created||'').localeCompare(a.created||''));
+  const dm=d=>d?new Date(d+'T12:00').toLocaleDateString('es-AR',{day:'numeric',month:'short'}):'';
+  $('#eList').innerHTML=list.length?`<div class="scroll"><table class="etab"><thead><tr><th>Fecha</th><th>Qué fue</th><th>Parada</th><th>Pagó</th><th class="n">Monto</th><th></th></tr></thead><tbody>${list.map(e=>{const sp=e.split==='both'?'a medias':'solo '+e.split;
+    return`<tr><td>${esc(dm(e.date))}</td><td><span class="nm" data-edit="${esc(e.id)}">${esc(e.name)}</span><small>${esc(e.cat==='Ajuste'?'Pago entre ustedes':e.cat)}${e.cat==='Ajuste'?'':' · '+esc(sp)}</small></td><td>${esc(stopName(e.stop))}</td>
+      <td><span class="who" style="background:var(--${e.paid==='Lu'?'lu':'lau'})">${esc(e.paid)}</span></td>
+      <td class="n"><b>${E2(toEur(e))}</b>${e.cur!=='EUR'?`<small>${esc(Number(e.amount).toLocaleString('es-AR'))} ${esc(e.cur)}</small>`:''}</td>
+      <td class="n"><button class="x" data-edel="${esc(e.id)}" aria-label="Borrar gasto">×</button></td></tr>`}).join('')}</tbody></table></div>`:'';
   // balance
   const bal={Lau:0,Lu:0},cons={Lau:0,Lu:0};
   for(const e of S.expenses){const v=toEur(e),s=shares(e);bal[e.paid==='Lu'?'Lu':'Lau']+=v;bal.Lau-=s.Lau;bal.Lu-=s.Lu;if(e.cat!=='Ajuste'){cons.Lau+=s.Lau;cons.Lu+=s.Lu}}
@@ -659,7 +687,7 @@ $('#eExport').onclick=async()=>{
 $('#eList').addEventListener('click',e=>{
   const d=e.target.dataset.edel;if(d){del('expenses',d);if(editing===d)resetE();return}
   const id=e.target.closest('[data-edit]')?.dataset.edit;const x=id&&S.expenses.find(y=>y.id===id);if(!x)return;
-  editing=id;$('#eMore').open=true;$('#eName').value=x.name||'';$('#eAmt').value=x.amount;$('#eCur').value=x.cur;$('#eStop').value=x.stop;$('#eCat').value=CATS_E.includes(x.cat)?x.cat:'Otros';$('#eDate').value=x.date||today();
+  editing=id;$('#eMore').hidden=false;$('#eMore').scrollIntoView({block:'start'});$('#eName').value=x.name||'';$('#eAmt').value=x.amount;$('#eCur').value=x.cur;$('#eStop').value=x.stop;$('#eCat').value=CATS_E.includes(x.cat)?x.cat:'Otros';$('#eDate').value=x.date||today();
   paid=x.paid;split=x.split;segs();$('#eBtn').textContent='Guardar cambios';$('#eCancel').hidden=false;$('#eName').focus();
 });
 $('#owe').addEventListener('click',e=>{const b=e.target.closest('#settle');if(!b)return;const p=b.dataset.p,o=p==='Lau'?'Lu':'Lau';
