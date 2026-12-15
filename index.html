@@ -644,13 +644,16 @@ function renderExpenses(){
   const mx=Math.max(1,...byCat.map(x=>x.v));
   $('#eCats').innerHTML=byCat.length?byCat.map(x=>`<div class="r"><span>${esc(x.c)}</span><div class="tr"><div class="g" style="inset:4px auto 4px 0;width:${x.v/mx*100}%"></div></div><span>${E(x.v)}</span></div>`).join(''):'<p class="note">Aparece cuando carguen gastos.</p>';
 }
-$('#eExport').onclick=()=>{
+$('#eExport').onclick=async()=>{
   const n=v=>String(Math.round((+v||0)*100)/100).replace('.',','),c=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
   const rows=[['Fecha','Qué fue','Parada','Categoría','Monto','Moneda','En euros','Pagó','Para quién']];
   for(const e of [...S.expenses].sort((a,b)=>(a.date||'').localeCompare(b.date||'')))
     rows.push([e.date||'',e.name||'',stopName(e.stop),e.cat||'',n(e.amount),e.cur||'',n(toEur(e)),e.paid||'',e.split==='both'?'Los dos':'Solo '+e.split]);
-  const blob=new Blob(['﻿'+rows.map(r=>r.map(c).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='gastos-viaje-2027.csv';document.body.append(a);a.click();a.remove();
+  const text='﻿'+rows.map(r=>r.map(c).join(';')).join('\r\n'),fn='gastos-viaje-2027.csv';
+  const dl=window.claude&&window.claude.use?await window.claude.use('downloads').catch(()=>null):null;
+  if(dl){try{await dl.save({filename:fn,data:text})}catch(e){}return}
+  const blob=new Blob([text],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.append(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 };
 $('#eList').addEventListener('click',e=>{
